@@ -81,7 +81,7 @@ All registrations are managed via the single-source-of-truth configuration file 
 Strict truth-in-advertising guidelines have been enforced across all sections:
 - **No invented content**: No fictional client names, fabricated awards, stock photo models, or speculative numbers have been added.
 - **Project Case Studies & Media Vault Placeholder**: Designated with `<PlaceholderNotice />` indicating that detailed engineering case studies, blueprints, and site photography are provided under Non-Disclosure Agreements (NDA) for vetted government tenders and formal client RFPs.
-- **Formspree Pipeline**: Configured for production deployment with client-side field validation and feedback states.
+- **Enquiry Form**: Submissions are emailed to office@infrazenprojects.com via FormSubmit, with client-side field validation and feedback states.
 
 ---
 
@@ -93,5 +93,5 @@ Strict truth-in-advertising guidelines have been enforced across all sections:
 - **3D Graphics**: React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`), Three.js procedural meshes
 - **Animation**: GSAP + ScrollTrigger, Lenis Smooth Scroll
 - **Fonts**: Archivo, Public Sans via `next/font/google`
-- **Forms**: Formspree API integration
+- **Forms**: FormSubmit (formsubmit.co) AJAX integration
 - **Deployment**: Deploy-ready for Vercel

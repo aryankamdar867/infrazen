@@ -29,7 +29,7 @@ export interface SiteConfig {
       whatsappNumber: string;
       whatsappMessage: string;
       email: string;
-      formspreeEndpoint: string;
+      formEndpoint: string;
     };
     social: {
       linkedinPlaceholder: string;
@@ -228,7 +228,8 @@ export const siteConfig: SiteConfig = {
       whatsappNumber: "919152000025",
       whatsappMessage: "Hello Infrazen Mega Projects, I would like to enquire regarding an infrastructure / EPC project.",
       email: "office@infrazenprojects.com",
-      formspreeEndpoint: "https://formspree.io/f/xbjnerkp",
+      // Enquiries are delivered by FormSubmit to the address in this URL.
+      formEndpoint: "https://formsubmit.co/ajax/office@infrazenprojects.com",
     },
     social: {
       linkedinPlaceholder: "https://www.linkedin.com/company/infrazen-mega-projects",

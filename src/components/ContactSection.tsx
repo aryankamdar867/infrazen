@@ -69,13 +69,21 @@ export default function ContactSection() {
     setErrorMessage("");
 
     try {
-      const response = await fetch(siteConfig.company.contact.formspreeEndpoint, {
+      const response = await fetch(siteConfig.company.contact.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          _subject: `New website enquiry from ${formData.name}${formData.company ? ` (${formData.company})` : ""}`,
+          _replyto: formData.email,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
 
-      if (response.ok) {
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && String(data.success) !== "false") {
         setStatus("success");
         setFormData({
           name: "",
@@ -86,9 +94,8 @@ export default function ContactSection() {
           message: "",
         });
       } else {
-        const data = await response.json().catch(() => ({}));
         setStatus("error");
-        setErrorMessage(data.error || "Submission could not be completed. Please reach out directly by telephone.");
+        setErrorMessage(data.error || data.message ||"Submission could not be completed. Please reach out directly by telephone.");
       }
     } catch {
       setStatus("error");
